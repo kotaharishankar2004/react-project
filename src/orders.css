@@ -1,0 +1,78 @@
+/* Container for the entire orders page content */
+.orders-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centers the content horizontally */
+  padding: 40px;
+  background-color: #f5f5f5; /* Light grey background */
+  font-family: Arial, sans-serif;
+  min-height: 100vh; /* Ensures the page takes up the full viewport height */
+}
+
+/* Main heading for the page */
+.orders-container h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 10px;
+}
+
+/* Container for a single order */
+.order-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 25px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 600px; /* Limits the width for better readability */
+  margin-top: 20px;
+}
+
+/* Styles for the summary line (Date and Amount) */
+.order-summary {
+  font-size: 1.2rem;
+  color: #555;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+/* Strong emphasis on the date and amount values */
+.order-summary strong {
+  color: #000;
+}
+
+/* Heading for the items list */
+.order-card h2 {
+  font-size: 1.5rem;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+/* Unordered list for the items */
+.order-items {
+  list-style-type: disc; /* Use a disc bullet point */
+  padding-left: 20px; /* Indents the list */
+  line-height: 1.8;
+}
+
+/* Individual list item */
+.order-item {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+/* Specific styling for the item name and price */
+.order-item strong {
+  font-weight: bold;
+  color: #444;
+}
+
+.order-item .price {
+  color: #007bff; /* A distinct color for the price */
+  font-weight: bold;
+}
