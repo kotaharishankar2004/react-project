@@ -378,16 +378,20 @@ const ProductSlice = createSlice({
   },
   reducers: {}
 });
+/* ---------------------- CART SLICE ---------------------- */
+// ✅ Load only array from localStorage
+const savedItems = JSON.parse(localStorage.getItem("cart")) || [];
 
-// ✅ Cart Slice
-let CartSlice = createSlice({
+const CartSlice = createSlice({
   name: "cart",
   initialState: {
-    items: []
+    items: savedItems // must be an array
   },
   reducers: {
     addItemToCart(state, action) {
-      let item = state.items.find(i => i.id === action.payload.id && i.category === action.payload.category);
+      let item = state.items.find(
+        i => i.id === action.payload.id && i.category === action.payload.category
+      );
       if (item) {
         item.quantity += 1;
       } else {
@@ -395,23 +399,26 @@ let CartSlice = createSlice({
       }
     },
     removeFromCart(state, action) {
-      let itemIndex = state.items.findIndex(i => i.id === action.payload.id && i.category === action.payload.category);
-      if (itemIndex !== -1) {
-        state.items.splice(itemIndex, 1);
-      }
+      state.items = state.items.filter(
+        i => !(i.id === action.payload.id && i.category === action.payload.category)
+      );
     },
     increaseItemQuantity(state, action) {
-      let item = state.items.find(i => i.id === action.payload.id && i.category === action.payload.category);
-      if (item) {
-        item.quantity += 1;
-      }
+      let item = state.items.find(
+        i => i.id === action.payload.id && i.category === action.payload.category
+      );
+      if (item) item.quantity += 1;
     },
     decreaseItemQuantity(state, action) {
-      let item = state.items.find(i => i.id === action.payload.id && i.category === action.payload.category);
+      let item = state.items.find(
+        i => i.id === action.payload.id && i.category === action.payload.category
+      );
       if (item) {
         item.quantity -= 1;
-        if (item.quantity === 0) {
-          state.items = state.items.filter(i => i.id !== item.id || i.category !== item.category);
+        if (item.quantity <= 0) {
+          state.items = state.items.filter(
+            i => !(i.id === action.payload.id && i.category === action.payload.category)
+          );
         }
       }
     },
@@ -420,10 +427,17 @@ let CartSlice = createSlice({
     }
   }
 });
-export const { addItemToCart, removeFromCart, increaseItemQuantity, decreaseItemQuantity, clearCart } = CartSlice.actions;
 
-// ✅ Orders Slice
-let orderSlice = createSlice({
+export const {
+  addItemToCart,
+  removeFromCart,
+  increaseItemQuantity,
+  decreaseItemQuantity,
+  clearCart
+} = CartSlice.actions;
+
+/* ---------------------- ORDERS SLICE ---------------------- */
+const orderSlice = createSlice({
   name: "orders",
   initialState: [],
   reducers: {
@@ -432,15 +446,24 @@ let orderSlice = createSlice({
     }
   }
 });
+
 export const { addOrders } = orderSlice.actions;
 
-// ✅ Configure Store
+/* ---------------------- STORE CONFIG ---------------------- */
 const store = configureStore({
   reducer: {
     products: ProductSlice.reducer,
     cart: CartSlice.reducer,
     orders: orderSlice.reducer
   }
+});
+
+/* ✅ Save only the items array */
+store.subscribe(() => {
+  localStorage.setItem(
+    "cart",
+    JSON.stringify(store.getState().cart.items)
+  );
 });
 
 export default store;
