@@ -72,7 +72,7 @@ const AboutUs = () => {
     <div className="about-us-container">
       {/* Hero Section */}
       <div className="hero-section">
-        <h1>About Spice Hub</h1>
+        <h1>About Very Spice Hub</h1>
         <p>
           Crafting exceptional culinary experiences with passion, tradition, and
           the finest ingredients since 2010
